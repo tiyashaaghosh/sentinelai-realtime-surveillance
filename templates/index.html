@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelAI | Intelligent Surveillance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>sentinel<span>ai</span></strong><small>INTELLIGENT SECURITY</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#"><span>▦</span> Overview</a>
+      <a class="nav" href="#activity"><span>◷</span> Event history</a>
+      <a class="nav" href="#controls"><span>⚙</span> Detection settings</a>
+      <div class="sidebar-bottom">
+        <div class="system-card"><div class="system-card-top"><span class="pulse"></span> SYSTEM STATUS</div><strong id="sideStatus">Offline</strong><small>Local camera connection</small></div>
+        <div class="user"><div class="avatar">SG</div><div><strong>Security console</strong><small>Local deployment</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">SECURITY OPERATIONS / OVERVIEW</div><h1>Monitoring dashboard</h1></div>
+        <div class="top-actions"><div class="local-chip"><span class="green-dot"></span> LOCAL SYSTEM</div><div class="date" id="currentDate"></div></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Good to see you.</h2><p>Your surveillance workspace at a glance.</p></div>
+        <div class="live-state"><span class="pulse"></span><span id="headerStatus">SYSTEM OFFLINE</span></div>
+      </section>
+
+      <section class="metrics">
+        <article class="metric"><div class="metric-label">CAMERA STATUS <span class="metric-icon">◉</span></div><div class="metric-value" id="cameraMetric">Offline</div><div class="metric-note">Local webcam / camera 0</div></article>
+        <article class="metric"><div class="metric-label">MOTION DETECTION <span class="metric-icon">⌁</span></div><div class="metric-value" id="motionMetric">Enabled</div><div class="metric-note">OpenCV background analysis</div></article>
+        <article class="metric"><div class="metric-label">NIGHT VISION <span class="metric-icon">☾</span></div><div class="metric-value" id="nightMetric">Disabled</div><div class="metric-note">Low-light image enhancement</div></article>
+        <article class="metric"><div class="metric-label">EVENTS LOGGED <span class="metric-icon">▤</span></div><div class="metric-value" id="eventMetric">0</div><div class="metric-note">Current session</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel feed-panel">
+          <div class="panel-head"><div><div class="eyebrow">CAMERA 01 / LOCAL INPUT</div><h3>Live camera feed</h3></div><div class="feed-badge" id="feedBadge"><span></span> STANDBY</div></div>
+          <div class="video-wrap">
+            <img id="video" src="" alt="Camera feed will appear here">
+            <div class="empty-state" id="emptyState"><div class="camera-icon">◉</div><strong>Camera feed is not active</strong><span>Start monitoring to connect your local camera.</span></div>
+            <div class="video-overlay"><span>CAM 01</span><span id="videoClock">--:--:--</span></div>
+          </div>
+          <div class="feed-controls"><div class="camera-select"><label for="cameraIndex">INPUT</label><select id="cameraIndex"><option value="0">Default camera (0)</option><option value="1">Secondary camera (1)</option></select></div><div class="button-row"><button class="btn secondary" id="stopBtn" disabled>Stop</button><button class="btn primary" id="startBtn"><span>▶</span> Start monitoring</button></div></div>
+        </article>
+
+        <article class="panel controls-panel" id="controls">
+          <div class="panel-head"><div><div class="eyebrow">CONFIGURATION</div><h3>Detection controls</h3></div><span class="settings-icon">⚙</span></div>
+          <div class="control-item"><div class="control-symbol">⌁</div><div class="control-copy"><strong>Motion detection</strong><small>Identify movement in the frame</small></div><label class="switch"><input type="checkbox" id="motionToggle" checked><span></span></label></div>
+          <div class="control-item"><div class="control-symbol moon">☾</div><div class="control-copy"><strong>Night vision</strong><small>Enhance contrast in low light</small></div><label class="switch"><input type="checkbox" id="nightToggle"><span></span></label></div>
+          <div class="control-item"><div class="control-symbol alert">!</div><div class="control-copy"><strong>Review alerts</strong><small>Flag sustained / large movement</small></div><label class="switch"><input type="checkbox" id="alertsToggle" checked><span></span></label></div>
+          <div class="notice"><span>ⓘ</span><p>Alerts are heuristic review prompts, not confirmed theft detection. Always verify events against footage.</p></div>
+          <div class="camera-tip"><span class="tip-icon">⌖</span><div><strong>Camera tip</strong><p>For best results, keep the camera stable and ensure the monitored area is well framed.</p></div></div>
+        </article>
+      </section>
+
+      <section class="panel activity-panel" id="activity">
+        <div class="panel-head"><div><div class="eyebrow">LIVE SYSTEM OUTPUT</div><h3>Recent activity</h3></div><span class="event-count" id="eventCount">0 EVENTS</span></div>
+        <div class="table-head"><span>EVENT</span><span>DESCRIPTION</span><span>TIME</span><span>STATUS</span></div>
+        <div id="eventList" class="event-list"><div class="no-events">No events yet. Start monitoring to populate the activity log.</div></div>
+      </section>
+      <footer><span>© 2026 SENTINELAI</span><span>REAL-TIME VISUAL MONITORING <i>•</i> LOCAL PROCESSING</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
